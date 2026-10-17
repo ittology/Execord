@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Execord | Manage your Discord server with natural language</title>
+    <meta name="description"
+        content="Execord uses natural language to manage your Discord server. Create channels, manage roles, and moderate members by just asking.">
+    <meta name="keywords"
+        content="Discord automation, natural language Discord, server management, AI bot, Discord AI agent, automatic server setup">
+    <link rel="canonical" href="https://ittology.github.io/Execord/">
+    <link rel="describedby" href="llms.txt" type="text/markdown">
+
+    <!-- Open Graph / Facebook / Discord Link Previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ittology.github.io/Execord/">
+    <meta property="og:title" content="Execord | Manage your Discord server with natural language">
+    <meta property="og:description"
+        content="Replace complex slash commands with natural language. Create channels, manage roles, set permissions, and moderate members by just talking to your bot.">
+    <meta property="og:image"
+        content="https://cdn.discordapp.com/app-icons/1369325346465517609/af21a42389c4bff77c9f746a78cf100a.png">
+    <meta property="og:site_name" content="Execord">
+
+    <!-- Twitter Card metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Execord | AI Discord Server Automation">
+    <meta name="twitter:description"
+        content="Manage your Discord server using natural language prompts. Fast, intelligent, and effortless.">
+    <meta name="twitter:image"
+        content="https://cdn.discordapp.com/app-icons/1369325346465517609/af21a42389c4bff77c9f746a78cf100a.png">
+
+    <!-- Structured Data (Schema.org) for Search Engines & LLM Crawlers -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Execord",
+          "operatingSystem": "Discord",
+          "applicationCategory": "UtilitiesApplication",
+          "url": "https://ittology.github.io/Execord/",
+          "image": "https://cdn.discordapp.com/app-icons/1369325346465517609/af21a42389c4bff77c9f746a78cf100a.png",
+          "description": "An AI-powered Discord agent that allows server admins to manage channels, roles, permissions, and moderation using natural language.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Execord?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Execord is an AI agent for Discord that lets you manage your server using plain natural language instead of memorizing slash commands."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I execute commands with Execord?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use the /execute command followed by your natural language request, for example: /execute create a community category with a general chat and 3 voice channels."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What permissions does Execord need?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Execord requires Administrator permissions on your Discord server to manage channels, roles, permissions, and moderation actions autonomously."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="icon" type="image/png"
+        href="https://cdn.discordapp.com/app-icons/1369325346465517609/af21a42389c4bff77c9f746a78cf100a.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+    <div class="loader-bar"></div>
+    <div class="dot-grid"></div>
+
+    <div class="container">
+        <header>
+            <nav aria-label="Main Navigation">
+                <a href="#" class="brand" aria-label="Execord Home">Execord.</a>
+                <div class="nav-links">
+                    <a href="#pricing" class="nav-link">Pricing</a>
+                    <a href="#examples" class="nav-link">Examples</a>
+                    <a href="#why" class="nav-link">Why?</a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero -->
+            <section class="hero" aria-labelledby="hero-title">
+                <h1 id="hero-title">Manage your server<br>by just talking to it.</h1>
+                <p class="subtitle">Execord replaces complex slash commands with a single natural interface. Tell the
+                    bot what you need, and it handles the rest.</p>
+
+                <div class="action-buttons">
+                    <a href="https://discord.com/oauth2/authorize?client_id=1369325346465517609" target="_blank" rel="noopener"
+                        class="btn btn-primary" aria-label="Invite Execord to your server">
+                        Invite Bot
+                    </a>
+                    <a href="https://discord.gg/BBJTAsd8jy" target="_blank" rel="noopener" class="btn btn-secondary">
+                        Support Server
+                    </a>
+                </div>
+
+                <div class="video-showcase">
+                    <video autoplay muted loop playsinline>
+                        <source src="demo.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </section>
+
+            <!-- Examples -->
+            <section id="examples" class="examples-section" aria-labelledby="examples-title">
+                <h2 id="examples-title" class="section-title">Try these prompts</h2>
+                <div class="examples-grid">
+                    <article class="example-card">
+                        <p class="example-prompt">"Create a community category with a general chat and 3 voice
+                            channels."</p>
+                        <div class="example-tag">Server Architect</div>
+                    </article>
+                    <article class="example-card">
+                        <p class="example-prompt">"Timeout @User for 1 hour for violating the rules."</p>
+                        <div class="example-tag">Instant Moderation</div>
+                    </article>
+                    <article class="example-card">
+                        <p class="example-prompt">"Create a 'VIP' role in gold and give it to @User."</p>
+                        <div class="example-tag">Role Specialist</div>
+                    </article>
+                    <article class="example-card">
+                        <p class="example-prompt">"Generate a futuristic shield icon and set it as the server icon."</p>
+                        <div class="example-tag">Image Generation</div>
+                    </article>
+                    <article class="example-card">
+                        <p class="example-prompt">"Create an announcements channel that only the @Admin role can write
+                            in."</p>
+                        <div class="example-tag">Permission Master</div>
+                    </article>
+                    <article class="example-card"
+                        data-full-prompt="Create a 'Support' category, a #tickets channel, and an AI ticket panel with instructions: 'Verification happens in #verify. For partnerships and member reports, tell users to wait for staff.'">
+                        <p class="example-prompt">"Create a Support category, a #tickets channel, and an AI ticket
+                            panel..."</p>
+                        <div class="example-tag">AI Tickets</div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Pricing -->
+            <section id="pricing" class="pricing-section" aria-labelledby="pricing-title">
+                <h2 id="pricing-title" class="section-title">Choose what fits your server</h2>
+
+                <!-- Billing Toggle -->
+                <div class="pricing-toggle-container">
+                    <div class="pricing-toggle-wrapper" role="radiogroup" aria-label="Billing frequency">
+                        <button type="button" class="pricing-toggle-btn active" id="toggle-monthly" aria-checked="true"
+                            role="radio">
+                            Monthly
+                        </button>
+                        <button type="button" class="pricing-toggle-btn" id="toggle-yearly" aria-checked="false"
+                            role="radio">
+                            Yearly <span class="toggle-save-badge">Save 20%</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Free Tier -->
+                    <article class="pricing-card">
+                        <div class="pricing-header">
+                            <span class="pricing-badge">Free Forever</span>
+                            <h3>Free</h3>
+                            <p>Essential natural language management for any Discord server.</p>
+                            <div class="pricing-price-wrapper">
+                                <div class="pricing-price">
+                                    <span class="amount">$0.00</span>
+                                    <span class="period" data-monthly="/ month" data-yearly="/ year">/ month</span>
+                                </div>
+                                <div class="pricing-subtext">&nbsp;</div>
+                            </div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>10,000</strong> Daily Tokens</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>10</strong> Daily Requests</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>1</strong> Active Automation</span></li>
+                        </ul>
+                        <a href="https://discord.com/oauth2/authorize?client_id=1369325346465517609" target="_blank" rel="noopener"
+                            class="btn btn-secondary">Invite Bot</a>
+                    </article>
+
+                    <!-- Pro Tier (Featured) -->
+                    <article class="pricing-card featured">
+                        <div class="pricing-header">
+                            <span class="pricing-badge">Most Popular</span>
+                            <h3>Pro</h3>
+                            <p>For growing communities needing higher limits and faster execution.</p>
+                            <div class="pricing-price-wrapper">
+                                <div class="pricing-price">
+                                    <span class="amount" data-monthly="$4.99" data-yearly="$3.99">$4.99</span>
+                                    <span class="period">/ month</span>
+                                </div>
+                                <div class="pricing-subtext" data-monthly="" data-yearly="billed $47.88 / year">&nbsp;
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>100,000</strong> Daily Tokens</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>100</strong> Daily Requests</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>10</strong> Active Automations</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>Smarter &amp; ~4x Faster</strong> AI Engine</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>Priority</strong> Support</span></li>
+                        </ul>
+                        <a id="btn-pro-checkout" href="https://whop.com/checkout/plan_0x0g2aD8ZYln7" target="_blank"
+                            rel="noopener" class="btn btn-primary"
+                            data-monthly-href="https://whop.com/checkout/plan_0x0g2aD8ZYln7"
+                            data-yearly-href="https://whop.com/checkout/plan_CXetM8QmaZhmC">Upgrade to Pro</a>
+                    </article>
+
+                    <!-- Ultra Tier -->
+                    <article class="pricing-card">
+                        <div class="pricing-header">
+                            <span class="pricing-badge">Power &amp; Scale</span>
+                            <h3>Ultra</h3>
+                            <p>Maximum speed, power, and limits for large Discord networks.</p>
+                            <div class="pricing-price-wrapper">
+                                <div class="pricing-price">
+                                    <span class="amount" data-monthly="$9.99" data-yearly="$7.99">$9.99</span>
+                                    <span class="period">/ month</span>
+                                </div>
+                                <div class="pricing-subtext" data-monthly="" data-yearly="billed $95.88 / year">&nbsp;
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>250,000</strong> Daily Tokens</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>250</strong> Daily Requests</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>25</strong> Active Automations</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>Smarter &amp; ~4x Faster</strong> AI Engine</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> <span><strong>Highest Priority</strong> Support</span></li>
+                        </ul>
+                        <a id="btn-ultra-checkout" href="https://whop.com/checkout/plan_fzmWCvSEBQgG6" target="_blank"
+                            rel="noopener" class="btn btn-secondary"
+                            data-monthly-href="https://whop.com/checkout/plan_fzmWCvSEBQgG6"
+                            data-yearly-href="https://whop.com/checkout/plan_6p2Zw9GHG7nyS">Upgrade to Ultra</a>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Why -->
+            <section id="why" class="why-section" aria-labelledby="why-title">
+                <div class="why-content">
+                    <h2 id="why-title" class="section-title">Why Execord?</h2>
+                    <p>Instead of memorizing hundreds of specific commands, just describe your intent. Execord uses AI
+                        to map your requests directly to Discord actions.</p>
+                    <div class="why-grid">
+                        <div class="why-item">
+                            <h4>Zero Learning Curve</h4>
+                            <p>No documentation to read. No slash commands to memorize. Just type naturally.</p>
+                        </div>
+                        <div class="why-item">
+                            <h4>Bulk Power</h4>
+                            <p>Perform tasks that would take dozens of manual clicks in a single sentence.</p>
+                        </div>
+                        <div class="why-item">
+                            <h4>Context Aware</h4>
+                            <p>The AI understands your server's current state, identifying channels and roles by name.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <nav class="footer-nav" aria-label="Footer Navigation">
+                <a href="FEATURES.html">Capabilities</a>
+                <a href="CHANGELOG.html">Changelog</a>
+                <a href="TERMS.html">Terms</a>
+                <a href="PRIVACY.html">Privacy</a>
+                <a href="SECURITY.html">Security</a>
+                <a href="LEGAL.html">Legal</a>
+            </nav>
+            <div class="footer-content">
+                <p>&copy; 2026 Execord</p>
+                <div class="footer-links">
+                    <a href="https://youtube.com/@ittology" target="_blank" rel="noopener">YouTube</a>
+                    <a href="https://ko-fi.com/ittology" target="_blank" rel="noopener">Donate</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        document.querySelectorAll('.example-card').forEach(card => {
+            card.style.cursor = 'pointer';
+            card.title = 'Click to copy command';
+
+            card.addEventListener('click', async () => {
+                const promptElement = card.querySelector('.example-prompt');
+                const tagElement = card.querySelector('.example-tag');
+
+                let text = card.dataset.fullPrompt || promptElement.textContent.trim().replace(/\s+/g, ' ');
+                if (text.startsWith('"') && text.endsWith('"')) {
+                    text = text.substring(1, text.length - 1);
+                }
+
+                const command = `/execute prompt:${text}`;
+
+                try {
+                    await navigator.clipboard.writeText(command);
+
+                    const originalTagText = tagElement.dataset.originalText || tagElement.textContent;
+                    tagElement.dataset.originalText = originalTagText;
+
+                    tagElement.textContent = 'Copied to clipboard!';
+                    tagElement.style.color = '#23d160';
+
+                    setTimeout(() => {
+                        tagElement.textContent = originalTagText;
+                        tagElement.style.color = '';
+                    }, 2000);
+                } catch (err) {
+                    console.error('Failed to copy text:', err);
+                }
+            });
+        });
+
+        // Billing Toggle Logic (Monthly vs. Yearly)
+        const toggleMonthly = document.getElementById('toggle-monthly');
+        const toggleYearly = document.getElementById('toggle-yearly');
+
+        if (toggleMonthly && toggleYearly) {
+            const updateBillingPeriod = (isYearly) => {
+                toggleMonthly.classList.toggle('active', !isYearly);
+                toggleMonthly.setAttribute('aria-checked', (!isYearly).toString());
+                toggleYearly.classList.toggle('active', isYearly);
+                toggleYearly.setAttribute('aria-checked', isYearly.toString());
+
+                // Update amounts
+                document.querySelectorAll('.pricing-price .amount').forEach(el => {
+                    if (el.dataset.monthly && el.dataset.yearly) {
+                        el.textContent = isYearly ? el.dataset.yearly : el.dataset.monthly;
+                    }
+                });
+
+                // Update periods
+                document.querySelectorAll('.pricing-price .period').forEach(el => {
+                    if (el.dataset.monthly && el.dataset.yearly) {
+                        el.textContent = isYearly ? el.dataset.yearly : el.dataset.monthly;
+                    }
+                });
+
+                // Update subtexts
+                document.querySelectorAll('.pricing-subtext').forEach(el => {
+                    if (el.dataset.yearly !== undefined) {
+                        el.textContent = isYearly ? el.dataset.yearly : (el.dataset.monthly || '\u00A0');
+                    }
+                });
+
+                // Update checkout buttons
+                const btnPro = document.getElementById('btn-pro-checkout');
+                if (btnPro && btnPro.dataset.monthlyHref && btnPro.dataset.yearlyHref) {
+                    btnPro.href = isYearly ? btnPro.dataset.yearlyHref : btnPro.dataset.monthlyHref;
+                }
+
+                const btnUltra = document.getElementById('btn-ultra-checkout');
+                if (btnUltra && btnUltra.dataset.monthlyHref && btnUltra.dataset.yearlyHref) {
+                    btnUltra.href = isYearly ? btnUltra.dataset.yearlyHref : btnUltra.dataset.monthlyHref;
+                }
+            };
+
+            toggleMonthly.addEventListener('click', () => updateBillingPeriod(false));
+            toggleYearly.addEventListener('click', () => updateBillingPeriod(true));
+        }
+    </script>
+</body>
+
+</html>
