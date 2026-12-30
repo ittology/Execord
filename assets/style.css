@@ -376,19 +376,15 @@ h1 {
     font-size: 1.25rem;
 }
 
-.token-boost svg { width: 21px; color: #ffd166; }
-.token-boost h3 span {
-    font-size: .75rem;
-    color: #ffd88c;
-    background: #312a20;
-    border-radius: 6px;
-    padding: 2px 8px;
-}
+.token-boost h3 svg { width: 21px; color: #ffd166; }
+.boost-instructions { margin-top: 8px; }
+#btn-boost-checkout { gap: 8px; padding: 11px 20px; font-size: 1rem; }
+#btn-boost-checkout svg { width: 18px; height: 18px; }
 
 .token-boost p, .boost-price span { font-size: .9375rem; color: #b3bfce; font-weight: 400; }
 .token-boost strong, .token-boost code { color: var(--text-primary); }
 .boost-info strong { white-space: nowrap; }
-.boost-price { flex-shrink: 0; text-align: right; }
+.boost-price { display: flex; flex-direction: column; flex-shrink: 0; align-items: center; gap: 10px; }
 .boost-price strong { font-size: 1.75rem; letter-spacing: -.5px; }
 .boost-price span { letter-spacing: normal; }
 
@@ -401,14 +397,8 @@ h1 {
         align-items: stretch;
         gap: 14px;
     }
-    .boost-price {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 4px 12px;
-        text-align: left;
-    }
+    .boost-price { align-items: stretch; gap: 12px; }
+    #btn-boost-checkout { justify-content: center; }
 }
 
 .pricing-card {
