@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/style.css?v=boost2">
+    <link rel="stylesheet" href="assets/style.css?v=checkout1">
 </head>
 
 <body>
@@ -304,7 +304,6 @@
                         </h3>
                         <p><strong>200,000 Bonus Tokens</strong> and <strong>50 Bonus Requests</strong> across all your servers.</p>
                         <p>Daily credits are used first. Unused bonus credits never expire.</p>
-                        <p class="boost-instructions">At checkout, paste your <strong>Discord User ID</strong> from <code>/account</code> in Execord.</p>
                     </div>
                     <div class="boost-price">
                         <strong>$2.99 <span>once</span></strong>
@@ -363,6 +362,54 @@
             </div>
         </footer>
     </div>
+    <dialog id="checkout-guide" aria-labelledby="guide-title" aria-describedby="guide-intro">
+        <div class="guide-body">
+            <button type="button" class="guide-close" aria-label="Close checkout guide" autofocus>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+            <h2 id="guide-title">Have your Discord ID ready</h2>
+            <p id="guide-intro">Use your own number so your purchase goes to the right account.</p>
+            <div class="guide-steps">
+                <section aria-labelledby="guide-step-one">
+                    <h3 id="guide-step-one"><span>1</span> Copy it in Discord</h3>
+                    <p>Run <code>/account</code> in a server you manage. Copy the number under <b>Discord User ID</b>.</p>
+                    <div class="guide-example discord-example" aria-hidden="true">
+                        <div class="guide-command">You used <code>/account</code></div>
+                        <div class="example-app">
+                            <img src="https://cdn.discordapp.com/app-icons/1369325346465517609/af21a42389c4bff77c9f746a78cf100a.png" alt="" width="24" height="24">
+                            Execord <small>APP</small>
+                        </div>
+                        <div class="account-excerpt">
+                            <b>Account Overview (Free)</b>
+                            <div class="guide-ellipsis">···</div>
+                            <strong>Discord User ID</strong>
+                            <code>012345678901234567</code>
+                        </div>
+                    </div>
+                </section>
+                <section aria-labelledby="guide-step-two">
+                    <h3 id="guide-step-two"><span>2</span> Paste it on Whop</h3>
+                    <p>Paste your number into the Discord User ID field. Check the digits before you pay.</p>
+                    <div class="guide-example whop-example" aria-hidden="true">
+                        <div class="example-product"><b id="guide-product"></b><span id="guide-cost"></span></div>
+                        <div class="example-label">Email</div>
+                        <div class="example-email">••••••••••••</div>
+                        <div class="example-label">Discord User ID (copy the number from Execord /account) <span>*</span></div>
+                        <div class="example-id">012345678901234567</div>
+                    </div>
+                </section>
+            </div>
+            <div class="guide-footer">
+                <p>Example only. Enter your details on Whop.</p>
+                <a class="btn btn-primary" id="continue-whop" target="_blank" rel="noopener noreferrer">
+                    Continue to Whop
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg>
+                </a>
+            </div>
+        </div>
+    </dialog>
     <script>
         document.querySelectorAll('.example-card').forEach(card => {
             card.style.cursor = 'pointer';
@@ -444,6 +491,36 @@
 
             toggleMonthly.addEventListener('click', () => updateBillingPeriod(false));
             toggleYearly.addEventListener('click', () => updateBillingPeriod(true));
+        }
+        const guide = document.getElementById('checkout-guide');
+        if (typeof guide.showModal === 'function') {
+            const next = document.getElementById('continue-whop');
+            const offers = [
+                ['btn-pro-checkout', 'Execord Pro', '$4.99 / month', '$47.88 / year'],
+                ['btn-ultra-checkout', 'Execord Ultra', '$9.99 / month', '$95.88 / year'],
+                ['btn-boost-checkout', 'Token Boost', '$2.99 once']
+            ];
+
+            for (const [id, title, monthly, yearly] of offers) {
+                const link = document.getElementById(id);
+                link.setAttribute('aria-haspopup', 'dialog');
+                link.setAttribute('aria-controls', guide.id);
+                link.addEventListener('click', event => {
+                    event.preventDefault();
+                    const annual = yearly && link.href === link.dataset.yearlyHref;
+                    document.getElementById('guide-product').textContent = title;
+                    document.getElementById('guide-cost').textContent = annual ? yearly : monthly;
+                    next.href = link.href;
+                    guide.showModal();
+                    guide.scrollTop = 0;
+                });
+            }
+
+            guide.querySelector('.guide-close').addEventListener('click', () => guide.close());
+            guide.addEventListener('click', event => {
+                if (event.target === guide) guide.close();
+            });
+            next.addEventListener('click', () => guide.close());
         }
     </script>
 </body>
