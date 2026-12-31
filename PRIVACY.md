@@ -4,7 +4,7 @@ title: Privacy Policy
 ---
 # Privacy Policy
 
-**Last updated:** December 30, 2026
+**Last updated:** December 31, 2026
 
 ## 1. Controller
 For full controller details and postal address, see our [Interactive Privacy Policy](https://ittology.github.io/Execord/PRIVACY.html).  
@@ -13,7 +13,7 @@ Email: [ittology.contact@gmail.com](mailto:ittology.contact@gmail.com) | Support
 ## 2. Processed Data
 - **Guild IDs & Channel IDs:** To store server configurations and apply actions in the correct channels.
 - **User IDs:** Used to verify administrator permissions and track daily and bonus credits.
-- **Setup Boost:** Execord stores checkout references, payment IDs, refund status and remaining credits on its bot server. These records link purchases to your Discord user ID and prevent duplicate credits.
+- **Setup Boost:** Execord stores checkout references, payment or Discord entitlement IDs, refund status and remaining credits on its bot server. These records link purchases to your Discord user ID and prevent duplicate credits. For subscriptions, we use the active tier from each provider to determine your access and warn about overlapping plans.
 - **Prompt Inputs:** The text submitted via `/execute` is processed in real time to generate Discord API actions.
 - **Operational Logs:** Temporary debugging logs without persistent message storage.
 
@@ -22,9 +22,9 @@ Email: [ittology.contact@gmail.com](mailto:ittology.contact@gmail.com) | Support
 - **Art. 6 (1) (f) GDPR:** Legitimate interest in operational security, anti-abuse/prompt injection defense, and error diagnosis.
 
 ## 4. Third-Party Processors
-- **Discord Inc. (USA):** Bot platform and event delivery.
-- **Whop Inc. (USA):** Merchant of Record for billing, subscription management, and payment processing.
-- **Supabase Inc.:** Cloud database storage for server configuration.
+- **Discord Inc. (USA):** Bot platform, event delivery and checkout for Discord purchases.
+- **Whop Inc. (USA):** Checkout, billing and subscription management for Whop purchases.
+- **Supabase Inc.:** Cloud storage for server settings, Discord user IDs, token balances and subscription tiers by provider.
 - **LLM API Providers (e.g., Google Cloud, OpenAI, Anthropic):** Prompt interpretation via enterprise zero-data-training endpoints.
 
 ## 5. Storage & Deletion
