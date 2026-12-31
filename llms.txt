@@ -20,7 +20,7 @@ Execord operates primarily through Discord slash commands:
 - `/execute prompt:[text]` - Executes natural language instructions on the server (e.g. `/execute prompt:create a VIP role in gold and assign it to @User`).
 - `/resume` - Resumes a paused execution from where you left off when limits reset.
 - `/account` - Shows daily credits, Bonus Tokens and Bonus Requests across servers.
-- `/premium` - Compares Free, Pro and Ultra. Buy a Token Boost for $2.99 once to get 200,000 Bonus Tokens and 50 Bonus Requests. Daily credits are used first. Boost credits never expire. Website buyers enter their numeric Discord User ID from `/account` at Whop checkout.
+- `/premium` - Compares Free, Pro and Ultra. Buy a Setup Boost for $2.99 once to get 200,000 Bonus Tokens and 50 Bonus Requests. Daily credits are used first. Boost credits never expire. Website buyers enter their numeric Discord User ID from `/account` at Whop checkout.
 - `/referral` - View and manage your referral link to earn bonus tokens and subscription rewards.
 - `/vote` - Vote on Top.gg to earn 10,000 daily bonus tokens.
 - `/status` - Displays system health, latency, uptime, and guild stats.
