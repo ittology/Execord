@@ -249,6 +249,25 @@ h1 {
     display: block;
 }
 
+.recording-link {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    color: #c4caff;
+}
+
+.checkout-options {
+    max-width: 640px;
+    margin: -20px auto 32px;
+    text-align: center;
+    color: #c4c8da;
+}
+
+.checkout-options p {
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
 /* Section Common */
 .section-title {
     font-size: 2.2rem;

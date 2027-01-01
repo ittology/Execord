@@ -13,7 +13,7 @@ Email: [ittology.contact@gmail.com](mailto:ittology.contact@gmail.com) | Support
 ## 2. Processed Data
 - **Guild IDs & Channel IDs:** To store server configurations and apply actions in the correct channels.
 - **User IDs:** Used to verify administrator permissions and track daily and bonus credits.
-- **Setup Boost:** Execord stores checkout references, payment or Discord entitlement IDs, refund status and remaining credits on its bot server. These records link purchases to your Discord user ID and prevent duplicate credits. For subscriptions, we use the active tier from each provider to determine your access and warn about overlapping plans.
+- **Setup Boost:** Execord stores checkout references, payment or Discord entitlement IDs, refund status and remaining credits in Supabase. These records link purchases to your Discord user ID and prevent duplicate credits. For subscriptions, we use the active tier from each provider to determine your access and warn about overlapping plans.
 - **Prompt Inputs:** The text submitted via `/execute` is processed in real time to generate Discord API actions.
 - **Operational Logs:** Temporary debugging logs without persistent message storage.
 
