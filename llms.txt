@@ -35,6 +35,12 @@ Execord operates primarily through Discord slash commands:
 - *"Create an announcements channel that only the @Admin role can write in."*
 - *"List all active automations on the server."*
 
+## Guides
+- [Discord server setup](https://ittology.github.io/Execord/discord-server-setup.html)
+- [Discord tickets](https://ittology.github.io/Execord/discord-ticket-bot.html)
+- [Discord permissions](https://ittology.github.io/Execord/discord-permissions.html)
+- [Searchable prompt library](https://ittology.github.io/Execord/#examples)
+
 ## Official Links & Resources
 - [Website](https://ittology.github.io/Execord)
 - [Invite Bot to Discord](https://discord.com/oauth2/authorize?client_id=1369325346465517609)

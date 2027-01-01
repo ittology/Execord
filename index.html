@@ -87,7 +87,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/style.css?v=store2">
+    <link rel="stylesheet" href="assets/style.css?v=guides1">
 </head>
 
 <body>
@@ -101,7 +101,7 @@
                 <div class="nav-links">
                     <a href="#pricing" class="nav-link">Pricing</a>
                     <a href="#examples" class="nav-link">Examples</a>
-                    <a href="#why" class="nav-link">Why?</a>
+                    <a href="#guides" class="nav-link">Guides</a>
                 </div>
             </nav>
         </header>
@@ -110,8 +110,7 @@
             <!-- Hero -->
             <section class="hero" aria-labelledby="hero-title">
                 <h1 id="hero-title">Manage your server<br>by just talking to it.</h1>
-                <p class="subtitle">Execord replaces complex slash commands with a single natural interface. Tell the
-                    bot what you need, and it handles the rest.</p>
+                <p class="subtitle">Describe the channels, roles or ticket panel you need. Review the proposed changes in Discord, then confirm.</p>
 
                 <div class="action-buttons">
                     <a href="https://discord.com/oauth2/authorize?client_id=1369325346465517609" target="_blank" rel="noopener"
@@ -123,46 +122,75 @@
                     </a>
                 </div>
 
-                <div class="video-showcase">
-                    <video autoplay muted loop playsinline>
+                <div class="stats" id="stats">
+                    <span><strong id="servers">83</strong> servers</span>
+                    <span><strong id="actions">138</strong> recorded successful actions</span>
+                    <small id="as-of">As of 1 Jan 2027</small>
+                </div>
+                <div class="video-showcase" id="demo">
+                    <video autoplay muted loop playsinline controls aria-label="Execord creates a rules channel, posts rules and creates a VIP role">
                         <source src="demo.mp4" type="video/mp4">
                     </video>
+                    <div class="clips" role="group" aria-label="Play a scene">
+                        <button data-clip="demo.mp4" aria-pressed="true">Full demo</button>
+                        <button data-clip="assets/review.mp4" aria-pressed="false">Review actions</button>
+                        <button data-clip="assets/rules.mp4" aria-pressed="false">Create #rules</button>
+                        <button data-clip="assets/vip.mp4" aria-pressed="false">VIP role</button>
+                    </div>
+                </div>
+                <p class="caption">Original Discord recording. The command shown as <code>/perform</code> is now <code>/execute</code>.</p>
+            </section>
+            <section class="comparison" aria-labelledby="change-title">
+                <div>
+                    <h2 id="change-title">What changed?</h2>
+                    <p>One request added <strong>#rules</strong>, posted a welcome message with four rules and created a gold VIP role.</p>
+                    <div class="clips" role="group" aria-label="Compare the same server">
+                        <button data-state="before" aria-pressed="false">Before</button>
+                        <button data-state="after" aria-pressed="true">After</button>
+                    </div>
+                    <p class="caption" id="difference" aria-live="polite">#rules appears below chat. Three actions completed.</p>
+                </div>
+                <div>
+                    <img width="940" height="728" loading="lazy" id="before" src="assets/before.webp" alt="The chat channel and the proposed actions before approval" hidden>
+                    <img width="940" height="728" loading="lazy" id="after" src="assets/after.webp" alt="New rules channel and three successful actions in Discord">
                 </div>
             </section>
-
-            <!-- Examples -->
             <section id="examples" class="examples-section" aria-labelledby="examples-title">
-                <h2 id="examples-title" class="section-title">Try these prompts</h2>
-                <div class="examples-grid">
-                    <article class="example-card">
-                        <p class="example-prompt">"Create a community category with a general chat and 3 voice
-                            channels."</p>
-                        <div class="example-tag">Server Architect</div>
-                    </article>
-                    <article class="example-card">
-                        <p class="example-prompt">"Timeout @User for 1 hour for violating the rules."</p>
-                        <div class="example-tag">Instant Moderation</div>
-                    </article>
-                    <article class="example-card">
-                        <p class="example-prompt">"Create a 'VIP' role in gold and give it to @User."</p>
-                        <div class="example-tag">Role Specialist</div>
-                    </article>
-                    <article class="example-card">
-                        <p class="example-prompt">"Generate a futuristic shield icon and set it as the server icon."</p>
-                        <div class="example-tag">Image Generation</div>
-                    </article>
-                    <article class="example-card">
-                        <p class="example-prompt">"Create an announcements channel that only the @Admin role can write
-                            in."</p>
-                        <div class="example-tag">Permission Master</div>
-                    </article>
-                    <article class="example-card"
-                        data-full-prompt="Create a 'Support' category, a #tickets channel, and an AI ticket panel with instructions: 'Verification happens in #verify. For partnerships and member reports, tell users to wait for staff.'">
-                        <p class="example-prompt">"Create a Support category, a #tickets channel, and an AI ticket
-                            panel..."</p>
-                        <div class="example-tag">AI Tickets</div>
-                    </article>
+                <h2 id="examples-title" class="section-title">Find a prompt</h2>
+                <p class="caption">Select a card to copy the command. Replace names and mentions in Discord before sending.</p>
+                <div class="search-bar">
+                    <input type="search" aria-label="Search prompts" placeholder="Search channels, tickets, roles…" id="query">
+                    <select id="category" aria-label="Filter by topic"><option value="">All topics</option></select>
                 </div>
+                <p id="matches" aria-live="polite"></p>
+                <div class="examples-grid">
+                    <button class="example-card"><span class="example-prompt">Create a Community category with #introductions, #general and a voice room called Lounge. Reuse matching channels and only create missing ones.</span><span class="example-tag">Channels</span></button>
+                    <button class="example-card"><span class="example-prompt">Show which roles have Administrator and who can post in #rules. Send me the results privately without changing anything.</span><span class="example-tag">Permissions</span></button>
+                    <button class="example-card"><span class="example-prompt">Create a Support category and a #tickets panel. Ask members what went wrong and what they tried. Escalate unresolved issues to staff.</span><span class="example-tag">Tickets</span></button>
+                    <button class="example-card"><span class="example-prompt">Create a gold VIP role with no extra permissions. Leave existing roles and assignments unchanged.</span><span class="example-tag">Roles</span></button>
+                    <button class="example-card"><span class="example-prompt">Summarize the last 30 audit log entries privately. Group changes by channels, roles and moderation.</span><span class="example-tag">Moderation</span></button>
+                    <button class="example-card"><span class="example-prompt">Post a welcome message in #introductions asking members about their interests. Do not ping anyone.</span><span class="example-tag">Messages</span></button>
+                    <button class="example-card"><span class="example-prompt">Create a #rules channel, post four short community rules, and create a gold VIP role with no extra permissions.</span><span class="example-tag">Channels</span></button>
+                    <button class="example-card"><span class="example-prompt">Make #announcements read-only for @everyone and allow @Admin to post. Keep existing visibility settings.</span><span class="example-tag">Permissions</span></button>
+                    <button class="example-card"><span class="example-prompt">Update the #tickets panel instructions. Direct verification questions to #verify and ask members with reports to wait for staff.</span><span class="example-tag">Tickets</span></button>
+                    <button class="example-card"><span class="example-prompt">Create three color roles called Ocean, Mint and Sunset. Use blue, green and orange. Do not add any permissions.</span><span class="example-tag">Roles</span></button>
+                    <button class="example-card"><span class="example-prompt">Timeout @User for one hour for spamming. Do not delete any messages.</span><span class="example-tag">Moderation</span></button>
+                    <button class="example-card"><span class="example-prompt">Generate a futuristic shield icon in silver on a dark blue background and set it as the server icon.</span><span class="example-tag">Images</span></button>
+                    <button class="example-card"><span class="example-prompt">Add two voice rooms called Squad One and Squad Two under Gaming, each with a four-person limit.</span><span class="example-tag">Channels</span></button>
+                    <button class="example-card"><span class="example-prompt">Post a short reminder in #rules about respectful discussion and pin it. Do not mention anyone.</span><span class="example-tag">Messages</span></button>
+                    <button class="example-card"><span class="example-prompt">Give the existing VIP role to @User. Keep their other roles.</span><span class="example-tag">Roles</span></button>
+                </div>
+                <button class="more" id="more" hidden>Show all prompts</button>
+                <p class="caption" id="copy-result" role="status"></p>
+            </section>
+            <section id="guides" aria-labelledby="guides-title">
+                <h2 id="guides-title" class="section-title">Step-by-step guides</h2>
+                <div class="examples-grid">
+                    <a class="guide" href="discord-server-setup.html"><strong>Server setup ↗</strong>Build a community category, add a voice room and publish rules. Check each change in Discord before inviting members.</a>
+                    <a class="guide" href="discord-ticket-bot.html"><strong>Support tickets ↗</strong>Give members a place to ask for help, set clear instructions for replies and make sure private ticket channels stay private.</a>
+                    <a class="guide" href="discord-permissions.html"><strong>Permissions ↗</strong>Find administrator roles and check whether ordinary members can post in rules and announcement channels without changing your server.</a>
+                </div>
+                <a class="release" href="CHANGELOG.html">What’s new in Execord →</a>
             </section>
 
             <!-- Pricing -->
@@ -361,7 +389,7 @@
                 <a href="LEGAL.html">Legal</a>
             </nav>
             <div class="footer-content">
-                <p>&copy; 2026 Execord</p>
+                <p>&copy; 2027 Execord</p>
                 <div class="footer-links">
                     <a href="https://youtube.com/@ittology" target="_blank" rel="noopener">YouTube</a>
                     <a href="https://ko-fi.com/ittology" target="_blank" rel="noopener">Donate</a>
@@ -417,41 +445,8 @@
             </div>
         </div>
     </dialog>
+    <script src="assets/showcase.js" defer></script>
     <script>
-        document.querySelectorAll('.example-card').forEach(card => {
-            card.style.cursor = 'pointer';
-            card.title = 'Click to copy command';
-
-            card.addEventListener('click', async () => {
-                const promptElement = card.querySelector('.example-prompt');
-                const tagElement = card.querySelector('.example-tag');
-
-                let text = card.dataset.fullPrompt || promptElement.textContent.trim().replace(/\s+/g, ' ');
-                if (text.startsWith('"') && text.endsWith('"')) {
-                    text = text.substring(1, text.length - 1);
-                }
-
-                const command = `/execute prompt:${text}`;
-
-                try {
-                    await navigator.clipboard.writeText(command);
-
-                    const originalTagText = tagElement.dataset.originalText || tagElement.textContent;
-                    tagElement.dataset.originalText = originalTagText;
-
-                    tagElement.textContent = 'Copied to clipboard!';
-                    tagElement.style.color = '#23d160';
-
-                    setTimeout(() => {
-                        tagElement.textContent = originalTagText;
-                        tagElement.style.color = '';
-                    }, 2000);
-                } catch (err) {
-                    console.error('Failed to copy text:', err);
-                }
-            });
-        });
-
         // Billing Toggle Logic (Monthly vs. Yearly)
         const toggleMonthly = document.getElementById('toggle-monthly');
         const toggleYearly = document.getElementById('toggle-yearly');

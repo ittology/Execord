@@ -4,7 +4,7 @@ title: Privacy Policy
 ---
 # Privacy Policy
 
-**Last updated:** December 31, 2026
+**Last updated:** January 1, 2027
 
 ## 1. Controller
 For full controller details and postal address, see our [Interactive Privacy Policy](https://ittology.github.io/Execord/PRIVACY.html).  
@@ -15,6 +15,7 @@ Email: [ittology.contact@gmail.com](mailto:ittology.contact@gmail.com) | Support
 - **User IDs:** Used to verify administrator permissions and track daily and bonus credits.
 - **Setup Boost:** Execord stores checkout references, payment or Discord entitlement IDs, refund status and remaining credits in Supabase. These records link purchases to your Discord user ID and prevent duplicate credits. For subscriptions, we use the active tier from each provider to determine your access and warn about overlapping plans.
 - **Prompt Inputs:** The text submitted via `/execute` is processed in real time to generate Discord API actions.
+- **Website statistics:** The website fetches a public statistics file from Supabase. It contains only the server count, the number of successful actions in retained usage records and the update time. The request sends your IP address to Supabase. It does not include cookies or the referring page.
 - **Operational Logs:** Temporary debugging logs without persistent message storage.
 
 ## 3. Legal Bases

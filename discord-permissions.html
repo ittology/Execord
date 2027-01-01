@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Check Discord roles and channel permissions | Execord</title>
+    <meta name="description" content="Find administrator roles and check whether ordinary members can post in rules and announcement channels without changing your server.">
+    <link rel="canonical" href="https://ittology.github.io/Execord/discord-permissions.html">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+    <div class="container">
+        <nav><a class="brand" href="./">Execord.</a><a class="nav-back" href="./#guides">All guides</a></nav>
+        <main class="doc-content">
+            <h1>Check Discord roles and channel permissions</h1>
+            <p>Find administrator roles and check whether ordinary members can post in rules and announcement channels without changing your server.</p>
+        <h2>Check the bot’s access</h2>
+        <p>Run /check in the server. It lists configuration warnings and the actions available to Execord. If a target role is above the bot, granting Manage Roles alone will not move it within reach.</p>
+        <h2>Run a read-only check</h2>
+        <p>Open /execute, select Check my server permissions under template and leave prompt empty. The private report lists administrator roles and rules or announcement channels where @everyone can post. This template uses no tokens.</p>
+        <h2>Verify exceptions</h2>
+        <p>The report checks the default role. A staff role or a member-specific override can grant different access. Inspect the channel overrides in Discord before making changes. Use Security Audit for a broader review or adapt the prompt below. Custom prompts use credits.</p>
+            <h2>Example command</h2>
+            <p><code>/execute prompt:Show which roles have Administrator and who can post in #rules. Send me the results privately without changing anything.</code></p>
+            <p><a href="./#examples">Browse prompts</a> · <a href="./#demo">Watch the demo</a> · <a href="https://discord.com/oauth2/authorize?client_id=1369325346465517609">Invite Execord</a></p>
+            <hr>
+            <p>Related guides · <a href="discord-server-setup.html">Server setup</a> · <a href="discord-ticket-bot.html">Support tickets</a></p>
+        </main>
+    </div>
+</body>
+</html>

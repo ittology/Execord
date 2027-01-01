@@ -6,6 +6,13 @@ title: Changelog
 
 All notable changes to the Execord project will be documented in this file.
 
+## [2027-01-01] - Premium, permissions and guides
+
+- Compare plans and open the Discord Store or Whop from /premium.
+- Setup Boost adds 200,000 Bonus Tokens and 50 Bonus Requests. Daily credits are spent first. Bonus credits carry over.
+- Check server permissions privately from the /execute template menu.
+- Search and copy prompts, compare a real server before and after confirmation, and explore three setup guides.
+
 ## [2026-08-30] - AI Support Ticket Engine & Automations
 
 ### Added
