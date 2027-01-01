@@ -4,18 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Execord | Manage your Discord server with natural language</title>
+    <title>Execord | Discord bot for server setup, roles and tickets</title>
     <meta name="description"
-        content="Execord uses natural language to manage your Discord server. Create channels, manage roles, and moderate members by just asking.">
-    <meta name="keywords"
-        content="Discord automation, natural language Discord, server management, AI bot, Discord AI agent, automatic server setup">
+        content="Set up Discord channels, roles, permissions and support tickets with plain-language prompts. Review changes in Discord before confirming. Try Execord for free.">
     <link rel="canonical" href="https://ittology.github.io/Execord/">
     <link rel="describedby" href="llms.txt" type="text/markdown">
 
     <!-- Open Graph / Facebook / Discord Link Previews -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ittology.github.io/Execord/">
-    <meta property="og:title" content="Execord | Manage your Discord server with natural language">
+    <meta property="og:title" content="Execord | Discord bot for server setup, roles and tickets">
     <meta property="og:description"
         content="Replace complex slash commands with natural language. Create channels, manage roles, set permissions, and moderate members by just talking to your bot.">
     <meta property="og:image"
@@ -30,55 +28,21 @@
     <meta name="twitter:image"
         content="https://cdn.discordapp.com/app-icons/1369325346465517609/af21a42389c4bff77c9f746a78cf100a.png">
 
-    <!-- Structured Data (Schema.org) for Search Engines & LLM Crawlers -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "SoftwareApplication",
-          "name": "Execord",
-          "operatingSystem": "Discord",
-          "applicationCategory": "UtilitiesApplication",
-          "url": "https://ittology.github.io/Execord/",
-          "image": "https://cdn.discordapp.com/app-icons/1369325346465517609/af21a42389c4bff77c9f746a78cf100a.png",
-          "description": "An AI-powered Discord agent that allows server admins to manage channels, roles, permissions, and moderation using natural language.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What is Execord?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Execord is an AI agent for Discord that lets you manage your server using plain natural language instead of memorizing slash commands."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How do I execute commands with Execord?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Use the /execute command followed by your natural language request, for example: /execute create a community category with a general chat and 3 voice channels."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What permissions does Execord need?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Execord requires Administrator permissions on your Discord server to manage channels, roles, permissions, and moderation actions autonomously."
-              }
-            }
-          ]
-        }
-      ]
+      "@type": "SoftwareApplication",
+      "name": "Execord",
+      "operatingSystem": "Discord",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://ittology.github.io/Execord/",
+      "image": "https://cdn.discordapp.com/app-icons/1369325346465517609/af21a42389c4bff77c9f746a78cf100a.png",
+      "description": "An AI-powered Discord agent that allows server admins to manage channels, roles, permissions, and moderation using natural language.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     }
     </script>
 
@@ -87,7 +51,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/style.css?v=guides1">
+    <link rel="stylesheet" href="assets/style.css?v=pricing3">
 </head>
 
 <body>
@@ -195,16 +159,7 @@
 
             <!-- Pricing -->
             <section id="pricing" class="pricing-section" aria-labelledby="pricing-title">
-                <h2 id="pricing-title" class="section-title">Choose what fits your server</h2>
-
-                <div class="checkout-options">
-                    <a class="btn btn-primary" href="https://discord.com/discovery/applications/1369325346465517609/store"
-                        target="_blank" rel="noopener noreferrer">Open Discord Store ↗</a>
-                    <p>Buy monthly plans or Setup Boost in Discord. The buttons below use Whop, which also offers yearly plans.</p>
-                    <p>Already subscribed? Manage your plan where you bought it to avoid a second charge.</p>
-                </div>
-
-                <!-- Billing Toggle -->
+                <h2 id="pricing-title" class="section-title">Pricing</h2>
                 <div class="pricing-toggle-container">
                     <div class="pricing-toggle-wrapper" role="radiogroup" aria-label="Billing frequency">
                         <button type="button" class="pricing-toggle-btn active" id="toggle-monthly" aria-checked="true"
@@ -216,6 +171,8 @@
                             Yearly <span class="toggle-save-badge">Save 20%</span>
                         </button>
                     </div>
+                    <a class="discord-store" href="https://discord.com/discovery/applications/1369325346465517609/store"
+                        target="_blank" rel="noopener noreferrer">Discord Store ↗</a>
                 </div>
 
                 <div class="pricing-grid">
@@ -224,7 +181,7 @@
                         <div class="pricing-header">
                             <span class="pricing-badge">Free Forever</span>
                             <h3>Free</h3>
-                            <p>Essential natural language management for any Discord server.</p>
+                            <p>For trying Execord.</p>
                             <div class="pricing-price-wrapper">
                                 <div class="pricing-price">
                                     <span class="amount">$0.00</span>
@@ -256,7 +213,7 @@
                         <div class="pricing-header">
                             <span class="pricing-badge">Pro Plan</span>
                             <h3>Pro</h3>
-                            <p>For growing communities running more tasks and automations.</p>
+                            <p>For growing communities.</p>
                             <div class="pricing-price-wrapper">
                                 <div class="pricing-price">
                                     <span class="amount" data-monthly="$4.99" data-yearly="$3.99">$4.99</span>
@@ -295,7 +252,7 @@
                         <div class="pricing-header">
                             <span class="pricing-badge">Power &amp; Scale</span>
                             <h3>Ultra</h3>
-                            <p>Our highest daily limits for large Discord communities.</p>
+                            <p>For high-volume servers.</p>
                             <div class="pricing-price-wrapper">
                                 <div class="pricing-price">
                                     <span class="amount" data-monthly="$9.99" data-yearly="$7.99">$9.99</span>
@@ -436,7 +393,7 @@
                 </section>
             </div>
             <div class="guide-footer">
-                <p>Example only. Enter your details on Whop.</p>
+                <p id="subscription-note">Already subscribed? Manage your plan where you bought it.</p>
                 <a class="btn btn-primary" id="continue-whop" target="_blank" rel="noopener noreferrer">
                     Continue to Whop
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -512,6 +469,7 @@
                     const annual = yearly && link.href === link.dataset.yearlyHref;
                     document.getElementById('guide-product').textContent = title;
                     document.getElementById('guide-cost').textContent = annual ? yearly : monthly;
+                    document.getElementById('subscription-note').hidden = !yearly;
                     next.href = link.href;
                     guide.showModal();
                     guide.scrollTop = 0;
