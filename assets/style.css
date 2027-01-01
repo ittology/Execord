@@ -249,13 +249,6 @@ h1 {
     display: block;
 }
 
-.recording-link {
-    display: block;
-    padding: 12px;
-    text-align: center;
-    color: #c4caff;
-}
-
 .checkout-options {
     max-width: 640px;
     margin: -20px auto 32px;
